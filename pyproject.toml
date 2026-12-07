@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.8.10,<0.9.0"]
+requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
 
 [project]
@@ -11,13 +11,16 @@ license = { text = "Apache-2.0" }
 keywords = ["soil", "carbon", "rothc", "modelling", "soil-carbon", "ecosystem"]
 classifiers = [
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
 ]
 authors = [
     { name = "jmarshrossney", email = "17361029+jmarshrossney@users.noreply.github.com" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 dependencies = []
 
 [dependency-groups]
@@ -29,6 +32,7 @@ dev = [
     "rust-just>=1.46.0",
 ]
 docs = [
+    "matplotlib>=3.11.2",
     "mkdocstrings-python>=2.0.3",
     "zensical>=0.0.24",
 ]
@@ -37,3 +41,34 @@ test = [
     "pandas>=3.0.1",
     "pytest>=9.0.2",
 ]
+
+[tool.pytest]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+# Select explicitly, so a ruff upgrade cannot change which rules apply.
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific rules
+    "PT",  # flake8-pytest-style
+    "I",   # isort
+]
+ignore = [
+    "RUF002", # ambiguous unicode in docstrings, e.g. × as a multiplication sign
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501"]
+
+[tool.uv]
+# Resolve against the index as it was a week ago, so a same-day release cannot
+# break a fresh `uv sync`.
+exclude-newer = "1 week"

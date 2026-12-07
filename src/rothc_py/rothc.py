@@ -4,8 +4,8 @@ This module provides the core implementation of the Rothamsted Carbon Model (Rot
 including the rate modifier functions, decomposition logic, and the main RothC class.
 """
 
-from math import exp, log
 import logging
+from math import exp, log
 
 from rothc_py.constants import (
     CLAW_A,
@@ -36,7 +36,6 @@ from rothc_py.constants import (
     TEMP_MIN,
 )
 from rothc_py.containers import CarbonState, InputData, RothCParams
-
 
 # =============================================================================
 # RothC Class
@@ -424,6 +423,7 @@ class RothC:
                 data["t_C_Inp"],
                 data["t_FYM_Inp"],
                 data["t_mod"],
+                strict=False,
             )
 
         n_cycles = 0
@@ -461,7 +461,8 @@ class RothC:
                 < self.params.equilibrium_threshold
             ):
                 logging.info(
-                    f"Spin-up converged after {n_cycles} cycles ({n_cycles * months_per_cycle} iterations)"
+                    f"Spin-up converged after {n_cycles} cycles "
+                    f"({n_cycles * months_per_cycle} iterations)"
                 )
                 break
 
@@ -477,7 +478,8 @@ class RothC:
             data: Dictionary containing monthly climate and input data.
 
         Returns:
-            Tuple of (final carbon state, dict of monthly results where each key maps to a list of values).
+            Tuple of (final carbon state, dict of monthly results where each key
+            maps to a list of values).
         """
         n_months = len(data["t_tmp"])
 
@@ -492,7 +494,8 @@ class RothC:
             "deltaC": [],
         }
 
-        # Add year and month to results for consistency with original & so that tests pass.
+        # Add year and month to results for consistency with original & so that
+        # tests pass.
         # Note that the order matters - t_year and t_month need to be first 2 cols. UGH
         if "t_year" in data and "t_month" in data:
             month_results = (
@@ -546,10 +549,12 @@ class RothC:
 
         Args:
             data: Dictionary containing monthly climate and input data for forward run.
-            spinup_data: Dictionary containing monthly climate and input data for spin-up.
+            spinup_data: Dictionary containing monthly climate and input data for
+                spin-up.
 
         Returns:
-            Tuple of (final carbon state, dict of monthly results where each key maps to a list of values).
+            Tuple of (final carbon state, dict of monthly results where each key
+            maps to a list of values).
         """
         state, _ = self.spin_up(spinup_data)
         return self.forward(state, data)
