@@ -26,13 +26,13 @@ Currently it is only available from GitHub.
 === "pip"
 
     ``` sh
-    pip install git+https://github.com/satterc/rothc_py
+    pip install git+https://github.com/NERC-CEH/RothC_Py
     ```
 
 === "uv"
 
     ``` sh
-    uv add git+https://github.com/satterc/rothc_py
+    uv add git+https://github.com/NERC-CEH/RothC_Py
     ```
 
 This will install a package called `rothc_py` into your environment.

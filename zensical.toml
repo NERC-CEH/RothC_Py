@@ -3,7 +3,7 @@ site_name = "RothC_Py"
 site_description = "An implementation of the Rothamsted Carbon Model (RothC) in Python"
 site_author = "Joe Marsh Rossney"
 
-site_url = "https://satterc.github.io/rothc_py"
+site_url = "https://nerc-ceh.github.io/RothC_Py/"
 use_directory_urls = false  # TODO: set to true once stable?
 copyright = "Copyright &copy; 2026 The authors"
 

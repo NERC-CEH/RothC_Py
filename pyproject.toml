@@ -18,10 +18,15 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 authors = [
-    { name = "jmarshrossney", email = "17361029+jmarshrossney@users.noreply.github.com" }
+    { name = "Joe Marsh Rossney", email = "17361029+jmarshrossney@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/NERC-CEH/RothC_Py"
+Documentation = "https://nerc-ceh.github.io/RothC_Py/"
+Repository = "https://github.com/NERC-CEH/RothC_Py"
 
 [dependency-groups]
 dev = [

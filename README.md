@@ -15,7 +15,7 @@ This version does not introduce anything new or fancy, either from a scientific 
 
 There are a couple of tests in `tests/test_rothc.py` to check for consistency with the original implementation, which can be run using `pytest` from the root of the repository.
 
-If you care about the details of what's changed it's mostly contained in [Pull Request #1](https://github.com/SatTerC/RothC_Py/pull/1).
+If you care about the details of what's changed it's mostly contained in [Pull Request #1](https://github.com/NERC-CEH/RothC_Py/pull/1).
 
 The following files have been preserved from the original repo:
 
@@ -27,7 +27,7 @@ The following files have been preserved from the original repo:
 
 ## Documentation
 
-The documentation (WIP) is hosted at [satterc.github.io/rothc_py](https://satterc.github.io/RothC_Py/index.html).
+The documentation (WIP) is hosted at [nerc-ceh.github.io/RothC_Py](https://nerc-ceh.github.io/RothC_Py/).
 
 ## Scientific Background
 
@@ -64,7 +64,7 @@ This project uses **[uv](https://docs.astral.sh/uv/)** for dependency management
 1. **Clone the repository:**
 
 ```bash
-git clone https://github.com/SatTerC/RothC_py.git
+git clone https://github.com/NERC-CEH/RothC_Py.git
 cd RothC_Py
 ```
 
